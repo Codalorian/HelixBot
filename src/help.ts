@@ -12,7 +12,7 @@ export function buildHelpEmbed(): EmbedBuilder {
             "HelixBot lets a whole group share **one live Claude Code session** " +
             "instead of everyone running their own. Start a session, pull your friends " +
             "into it, and you're all typing into the same conversation, same files, same " +
-            "agent — real multiplayer programming, powered by Claude Code with the " +
+            "agent — real multiplayer programming, powered by Claude Code or local Ollama models with the " +
             "Superpowers agentic framework running underneath."
         )
         .addFields(
@@ -24,7 +24,7 @@ export function buildHelpEmbed(): EmbedBuilder {
                     '`/kick @user` — banish somebody from your session\n' +
                     '`/permissions @user <role>` — manage viewer/collaborator roles\n' +
                     '`/shell <command>` — run a shell command in your session\n' +
-                    '`/model <model_id>` — change current Claude model\n' +
+                    '`/model <model_id>` — change model (use `ollama:<name>` for local models)\n' +
                     '`/effort <low|medium|high>` — change effort level\n' +
                     '`/end` — end the session for everyone',
             },

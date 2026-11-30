@@ -91,9 +91,9 @@ export async function processAgentRequest(
     };
 
     return new Promise((resolve, reject) => {
-        const child = spawn('pnpm', ['exec', 'vite-node', path.resolve(requestDir, '../../src/agent-worker.ts'), prompt, model, effort], {
-            cwd: requestDir,
-        });
+        const workerPath = path.resolve(process.cwd(), 'src/agent-worker.ts');
+        const args = ['exec', 'vite-node', workerPath, prompt, model || '', effort || ''];
+        const child = spawn('pnpm', args, { cwd: requestDir });
 
         const stdoutRl = readline.createInterface({
             input: child.stdout,

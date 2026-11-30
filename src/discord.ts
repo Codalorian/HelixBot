@@ -49,7 +49,7 @@ async function registerCommands(client: Client) {
             .addStringOption(opt => opt.setName('command').setDescription('Shell command to run').setRequired(true)),
         new SlashCommandBuilder()
             .setName('model')
-            .setDescription('Change the model for the current session')
+            .setDescription('Change provider/model: Claude model ID or ollama:<local model>')
             .addStringOption(opt => opt.setName('model_id').setDescription('Model ID to use').setRequired(true)),
         new SlashCommandBuilder()
             .setName('effort')
@@ -252,7 +252,7 @@ export async function initDiscord() {
                     updatedSessions[channel?.id || ''] = session;
                     saveSessions(updatedSessions);
 
-                    await interaction.editReply(`Session model updated to **${modelId}**.`);
+                    await interaction.editReply(`Session model updated to **${modelId}**. Use \`ollama:<model name>\` for a local model.`);
                 } else if (commandName === 'effort') {
                     const level = options.getString('level', true) as 'low' | 'medium' | 'high';
                     const session = getSession(channel?.id || '');

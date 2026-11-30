@@ -1,31 +1,16 @@
 # HelixBot
 #### Collaborative agentic coding
 
-## About
-HelixBot is a Discord bot to enable collaborative, agent-driven development on Git repositories via Claude Code. Created by Owen Siebers, Jackson Burrow, Evan Tijerina, and Spencer Hatch for Frontier Cascadia 2026.
+HelixBot enables collaborative agent-driven development through Discord. Sessions can use Anthropic Claude or local models served by Ollama.
 
 ## Setup
 
-1. Create `.env` file:
-   ```env
-   DISCORD_TOKEN=your_bot_token
-   GUILD_ID=your_server_id
-   CHANNEL_ID=your_default_channel_id
-   ANTHROPIC_API_KEY=your_anthropic_api_key
-   ```
+1. Create `.env` with `DISCORD_TOKEN`, `GUILD_ID`, and `CHANNEL_ID`. `ANTHROPIC_API_KEY` is only needed for Anthropic sessions.
+2. Install: `pnpm install`
+3. Run: `pnpm dev`
 
-2. Install dependencies:
-   ```bash
-   pnpm install
-   ```
+## Using local Ollama models
 
-3. Run in development:
-   ```bash
-   pnpm dev
-   ```
+Start Ollama with its API reachable at `http://127.0.0.1:11314` (or set `OLLAMA_BASE_URL`). Ensure the selected model is installed and that HelixBot can reach the Ollama host. In a session channel, use `/model ollama:<model-name>`; for example `/model ollama:qwen3-coder`. No Anthropic API key is required for that session. Switch back to Claude by selecting a Claude model ID with `/model`.
 
-4. Build and start:
-   ```bash
-   pnpm build
-   pnpm start
-   ```
+Ollama agents currently have file-read, file-write, file-list and command execution tools. Command execution runs in the session repository. Treat shared session access as privileged.
